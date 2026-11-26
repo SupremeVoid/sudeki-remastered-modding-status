@@ -1,16 +1,40 @@
 # Sudeki Remastered: modding status
 
-*Last updated 2026-11-22*
+*Last updated 2026-11-26*
 
 What mods can change in Sudeki Remastered today, what is experimental and what is still planned. Mods go into the mods folder (or the configuration tool's Mods tab) and never touch the installed game. We update this page as the work moves on.
 
 **The page: https://supremevoid.github.io/sudeki-remastered-modding-status/**
 
 <details>
-<summary>Changelog (latest 2026-11-22)</summary>
+<summary>Changelog (latest 2026-11-26)</summary>
+
+**2026-11-26**
+
+- The example mod Arena of Sol is done: a Roman arena under its own blue sky, three rounds and a boss fight opened by camera sequences, a crowd that cheers each hit, townsfolk, a shop with a magic staff, a quest giver and the Temple of Sol, a second zone of the mod behind a door in the arena's forecourt.
+- Outdoor zones of a mod (.rooms Outdoor = yes): entered and left by a zone change like the game's journeys between regions, the whole party along, with their own sky, sun, sun shadows and music; the door's Return says where the party comes back out. Rooms stay interiors as before.
+- A zone's own sky and light: Sky (a clear sky in its own colours, or one of the game's skies), Sun, SunColour, Clouds and Fog in .rooms; sun shadows for a zone made from glTF (daylight).
+- Music in a mod's zone: Music = none (silence, also after a Spirit Strike or a skill), outside (the game's way) or one of the game's battle scores in an outdoor zone.
+- Several zones in one mod, and a door in a mod's zone that leads into another of its rooms (and back to that door).
+- Fight triggers for events: hit, blocked, dodged or defeated, filtered by who, where, damage, share of health, critical hits and knockdowns, every n-th time or by chance; a sound picked at random from a list (Sound = a | b | c).
+- Conversations: greetings chosen by a quest's state, conditions over a range of stages (before stage n, from stage n), an item held before a topic is asked.
+- Sequences hide the game's interface from their first frame while they have the controls; a Bars = on | off step shows or hides the black bars at any moment.
+- Modding Suite: sequences in the Quests tab (a node of the Story graph and a shot list with a field per step, the camera taken from the zone view), props placed and turned in the map view, a room's Outdoor box and Music, the zone wizard keeps a zone's daylight.
+- Fixed: a copied weapon is drawn and fires; new item pictures and a boss bar's picture reach the interface (the old known problems of shops and items).
+
+**2026-11-25**
+
+- An enemy of a mod's own: its own attacks (damage, timing, hit areas, effects, new attack slots, thrown attacks), behaviour, animations, sounds and phases; the Arena of Sol's four enemies are made this way, the bronze bull with every motion its own and an entrance.
+- Sequences: a camera that drives and looks, the controls taken and given back, spoken lines as subtitles, battles, clips, lights and fire effects changed on a script; the arena's rounds open with one.
+- Props with collision and clips in a mod's room (a gate that closes during a fight); a minimap for a mod's zone, drawn from its walkable area; zones of several sectors.
+- Entries in the game's list of defeated enemies for a mod's enemies, with text and picture; a boss bar's own picture; item icons and other interface pictures under new names.
+- Modding Suite: a mod's zone made from a glTF scene (a wizard), shown in the map view with its characters, paths, lights, starts, exits, battle points and event places; editors for rooms, enemies and their attacks, battles, shops, items' keys, spoken lines, doors, script functions; the mod check knows the new kinds.
 
 **2026-11-22**
 
+- A zone of a mod's own: the example mod Arena of Sol brings a Roman arena behind a door in New Brightwater, with its own model, textures, collision and navigation (made from glTF), townsfolk, a shop and a tournament of three rounds.
+- New enemies and battles: copies of the game's monsters with their own models, fights with waves and a boss bar, an event when a fight is won.
+- Shops in a conversation, potions and weapons as items with readable keys, recorded lines for new characters, fire effects at lights, doors that take over a locked door, script functions in a mod (.scripts).
 - Quests: new triggers (reach a spot, interact, stand idle, kill, damage, heal, enter a zone, a quest's state, an item held, sit for a while) and actions (take items, sounds, effects, pictures, damage, heal, cure, knock out, wait, game over, the game's cutscenes and videos), once-only events; a second example mod, Quest Workshop, uses every one.
 - Conversations branch (After =): a choice leads to further choices, with Back; new topics also on the game's own characters.
 - The Modding Suite's Story: a mod's quests and conversations on one node graph, with Simulate to play them without the game; the game's quests open as read-only graphs.
@@ -84,7 +108,8 @@ What mods can change in Sudeki Remastered today, what is experimental and what i
 | Movies (Bink 1 .bik) | 🟢 Supported |  |
 | Whole sound banks (.xwb, .xsb, .sf) | 🟢 Supported |  |
 | Single sounds (.wav) | 🟢 Supported | Replaces one entry of a wave bank. |
-| New sounds and cues, retimed speech | 🟠 Experimental | Looping new cues and the lip sync of retimed speech are not tested yet. |
+| New sounds and cues, retimed speech | 🟠 Experimental | Recorded lines for new characters play in the game; an event can pick a sound at random from a list. Not possible yet: a mod's own looping sounds and music (new cues play once). Not tested: the lip sync of retimed speech. |
+| Music in a mod's zone (.rooms Music) | 🟠 Experimental | none: silence in the zone, held even when a Spirit Strike or a skill brings the music back up; outside: the game's way; in an outdoor zone one of the game's battle scores (written, not heard in the game yet). A mod's own music is not possible yet. |
 
 ## Texts, data and balancing
 
@@ -112,28 +137,34 @@ What mods can change in Sudeki Remastered today, what is experimental and what i
 
 | Feature | Status | Notes |
 |---|---|---|
-| New lights in zones, changes to the game's lamps, torches and fires (.lights) | 🟢 Supported | Placed in the Modding Suite's zone view; ray-traced shadows where ray tracing is on. |
+| New lights in zones, changes to the game's lamps, torches and fires (.lights) | 🟢 Supported | Placed in the Modding Suite's zone view; ray-traced shadows where ray tracing is on. A light can carry a fire effect at its place (a brazier, a torch). |
+| A zone's own sky, sun and fog (.rooms Sky, SkyColour, Sun, SunColour, Clouds, Fog) | 🟠 Experimental | A clear sky in the zone's own colours or one of the game's skies, the sun's height and direction with shadows (with ray tracing on and off), cloud cover and fog. Clouds above none and a game sky by name are not tested in the game yet. |
 | Colour grading (LUTs) from mods | ⚪ Planned |  |
 
 ## World and content
 
 | Feature | Status | Notes |
 |---|---|---|
-| New doors, rooms and places to sit (.doors, .rooms, .places) | 🟠 Experimental | A new door into a tavern and places to sit work in the game. A copied room loads but its geometry is not drawn yet. |
+| New doors, places to sit, doors that take over a locked door (.doors, .places) | 🟠 Experimental | A new door into a room of the game or of a mod, places to sit; a door can stand where the game has one that only says "Locked". A door in a mod's zone can lead into another of its rooms (the arena's temple); a door into an outdoor zone says where the party comes back out (Return). |
+| A zone of your own: a new place with its model, collision and navigation (.rooms) | 🟠 Experimental | Made from a glTF scene in the Modding Suite (or with the remaster's command-line tools); the game's other files of a zone are made at start. A room (an interior, like the game's houses) or an outdoor zone (Outdoor = yes: entered by a zone change, the whole party along, its own sky, sun, shadows and music). Several zones in one mod, several navigation sectors, a minimap drawn from the walkable area. The example mod Arena of Sol: an outdoor arena behind a door in New Brightwater and the Temple of Sol inside it. Limits: one visibility cell a zone, no water, no looping sounds or music of its own; a save made inside a mod's zone needs the mod to load. |
+| New enemies and battles ([Monster:], [Attack:], [Battle:]) | 🟠 Experimental | An enemy starts as a copy of one of the game's monsters and can have its own model, attacks (damage, timing, hit areas, effects, new slots, thrown attacks), behaviour numbers, animation states, sounds, a script for phases and an entry in the list of defeated enemies. A battle makes enemies appear in waves, with a boss bar and its picture, and runs an event when all are defeated. Still the game's: the skeleton and the AI's state machine. In a room the rest of the party stays outside; in an outdoor zone it comes along (not yet seen with a full party). |
+| Sequences: camera, controls, lines, effects on a script ([Sequence:]) | 🟠 Experimental | Steps in order: take and give back the controls (the game's interface hidden meanwhile), show or hide the black bars, cut, drive and turn the camera, wait (seconds, a line, a sound, the enemies), spoken lines as subtitles, start a battle, play a clip, change lights and fire effects, move a prop, fade; the confirm button skips. The same steps can be called from a mod's script functions. Made in the Modding Suite's Quests tab as a shot list, the camera taken from the zone view. Not yet: an effect on a character's bone, a camera that follows a moving enemy. |
+| Props with collision and clips in a room ([Prop:]) | 🟠 Experimental | A model placed in a mod's room that blocks the way and plays its clips from a sequence or script (the arena's gate closes when a round starts and opens when it is won). Placed, turned and raised in the Modding Suite's map view. |
+| Shops, potions and weapons as items ([Shop:], item keys) | 🟠 Experimental | A character's topic opens the game's shop screen with the mod's and the game's items; potions with their own healing and cures; a copy of a party weapon with its own damage, element, shot, model and weapon page pictures; items with icons and models of their own. Limits: an animated icon shows its first frame only; choosing a new weapon in the game's own weapon menu was not seen in a test. |
 | The remaster's own content (the benches of New Brightwater, sitting down) | 🟢 Supported | Built in and always there; a mod replaces any piece of it with a file or place of the same name. |
-| New characters (NPCs with an outfit or a model of their own, a name, lines, choices, a walk) | 🟠 Experimental | Made in the Modding Suite. Their own model and clips on one of the game's skeletons; a babbling voice; no spoken lines with lip sync; no skeleton of their own yet. |
-| Quests, new items, conversation choices, events (.quests) | 🟠 Experimental | Whole quests with rewards work in the game (examples: Lighthouse Rivet, Quest Workshop). Triggers: reach a spot, interact, stand idle, kill, damage, heal, enter a zone, a quest's state, an item held, sit for a while; once-only events. Actions: start, stage, complete, give and take items, money, XP, messages, sounds, effects, pictures, damage, heal, cure, knock out, wait, game over, the game's own cutscenes and videos. Not yet tested: the kill trigger in a real fight, counts across a save and a load. A mod's own cutscenes are planned. |
-| Conversations that branch, topics on the game's own characters | 🟠 Experimental | After = makes a choice lead to further choices (a tree, with Back). A mod's topic can be offered by one of the game's characters before their own conversation. |
+| New characters (NPCs with an outfit or a model of their own, a name, lines, choices, a walk, spoken lines) | 🟠 Experimental | Made in the Modding Suite. Their own model and clips on one of the game's skeletons; a babbling voice or recorded lines (Say), without lip sync. |
+| Quests, new items, conversation choices, events (.quests) | 🟠 Experimental | Whole quests with rewards work in the game (examples: Lighthouse Rivet, Quest Workshop, Arena of Sol). Triggers: reach a spot, interact, stand idle, kill, damage, heal, enter a zone, a quest's state, an item held, sit for a while, and fight triggers (hit, blocked, dodged, defeated, filtered by who, where, damage, critical hits, knockdowns, every n-th time or by chance); once-only events. Actions: start, stage, complete, give and take items, money, XP, messages, sounds (also one picked at random), effects, pictures, damage, heal, cure, knock out, wait, game over, the game's own cutscenes and videos, a mod's sequences. Not yet tested: counts across a save and a load. |
+| Conversations that branch, greetings, topics on the game's own characters | 🟠 Experimental | After = makes a choice lead to further choices (a tree, with Back). Greetings chosen by a quest's state; topics offered over a range of a quest's stages or when an item is held. A mod's topic can be offered by one of the game's characters before their own conversation. |
 | The Story: a mod's quests and conversations as a node graph | 🟢 Supported | The Modding Suite's Quests tab: quest stages, topics and events as nodes, Undo and Redo, problems shown on the nodes, Simulate to play stages and choices without the game. The game's own quests open as read-only graphs with the conditions their scripts test. |
-| Script mods (quests, events, mechanics) | 🔵 In progress | Quests, conversations and events with their triggers and actions are made from .quests files; the game's quests are decoded into graphs. A decompiler and a compiler for any script are next. |
-| Whole new levels | ⚫ Not planned | Needs collision and navigation formats that are not decoded. |
+| Script mods (quests, events, mechanics) | 🔵 In progress | Quests, conversations, events, battles and shops are made from the mods' files; a mod can also bring functions of the game's script language as assembler text (.scripts). A decompiler and a compiler for a readable language are still to come. |
+| Whole new levels | ⚪ Planned | A mod's zones work, also outdoors (see "A zone of your own"), but to the game they are still small places reached by a door: a real region of the game, streamed as the party walks, needs its own archive and several visibility cells, which the tools do not write yet. |
 | Saves and mods (old saves, mod quests, missing mods) | 🟢 Supported | No new game needed for mods. Mod quests are saved by name; loading a save made with a mod that is now missing or switched off asks first. |
 | Editing save games, the game's code | ⚫ Not planned | Mods change the game's data, not its program or your saves. |
 
 ## Tools for modders
 
 - **Configuration tool, Mods tab**: Install, order, switch and import mods, with each mod's preview picture; the modding guide in six languages.
-- **Sudeki Modding Suite**: Every asset of the game read from your own install: textures, models, characters, animations, zones, sounds, texts, data. Checks mods and makes them (materials, lights, balancing, new characters, quests and conversations on the Story graph, places and doors, new sounds and cues, glTF import) into the target mod chosen in its toolbar; every file of a mod is linked from its report. Its animation tabs make poses and animations for Tal, Ailish, Buki and Elco and edit the game's own clips for any skeleton.
+- **Sudeki Modding Suite**: Every asset of the game read from your own install: textures, models, characters, animations, zones, sounds, texts, data. Checks mods and makes them (materials, lights, balancing, new characters, quests and conversations on the Story graph, sequences as shot lists, places and doors, new sounds and cues, glTF import, a zone from a glTF scene, rooms and outdoor zones, props, enemies and battles, shops, script functions) into the target mod chosen in its toolbar; every file of a mod is linked from its report. Its animation tabs make poses and animations for Tal, Ailish, Buki and Elco and edit the game's own clips for any skeleton.
 - **Extract Game Assets**: The game's models (glTF) and textures (PNG) from your own install, as a start for mods.
 
 Sudeki Remastered is a fan project; you need your own copy of Sudeki.
