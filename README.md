@@ -1,13 +1,23 @@
 # Sudeki Remastered: modding status
 
-*Last updated 2026-11-26*
+*Last updated 2026-12-05*
 
 What mods can change in Sudeki Remastered today, what is experimental and what is still planned. Mods go into the mods folder (or the configuration tool's Mods tab) and never touch the installed game. We update this page as the work moves on.
 
 **The page: https://supremevoid.github.io/sudeki-remastered-modding-status/**
 
 <details>
-<summary>Changelog (latest 2026-11-26)</summary>
+<summary>Changelog (latest 2026-12-05)</summary>
+
+**2026-12-05**
+
+- New: a Blender add-on, Sudeki Bridge, installed from the Modding Suite's Help menu (Blender 4.2 or newer). It opens zones, models and animations straight from the game or your mod, checks what you made and sends it back into your mod; no export options, no file names by hand. It asks before it writes over a version your scene was not made from.
+- The game's own zones can be changed: exported as a glTF scene with the drawn model, the collision, the walkable area and the markers, edited, and put into a mod in place of the original. The game's lights, water and everything you did not touch stay. The change can be undone.
+- Collision and walkable area are ordinary objects in the scene (COL_ and NAV_ names), for the game's zones and for a mod's own; the Modding Suite's map view shows both.
+- A mod's own zones in Blender: open, change and send them, or start a new one with New Zone (a small closed room with a floor, walls, a Start and an Exit). What was changed in the Modding Suite meanwhile stays.
+- The game's animations in Blender, on the character that plays them, for every skeleton: only the bones you changed are written, footsteps and sounds are markers on the timeline, new clips too.
+- Photo-mode animations and poses in Blender for Tal, Ailish, Buki and Elco, with their faces.
+- Movement from another rig (an .fbx or .bvh, Mixamo's or Rigify's bone names) taken over onto a game character in Blender. Better posture for such movements in the Modding Suite too: Ailish's chest no longer tilts forward.
 
 **2026-11-26**
 
@@ -86,6 +96,7 @@ What mods can change in Sudeki Remastered today, what is experimental and what i
 | Load order, conflicts between mods, switching mods on and off | 🟢 Supported | In the configuration tool's Mods tab. Balancing mods are compared value by value: the Mods tab lists every value two mods set differently and which one wins. |
 | TexMod / uMod packages (.tpf) turned into mods | 🟢 Supported | All 406 known texture hashes matched. |
 | Checking a mod (errors and warnings for every file) | 🟢 Supported | Modding Suite, Mods tab. |
+| A Blender add-on for zones, models and animations (Sudeki Bridge) | 🟠 Experimental | Opens them from the game or the mod and sends them back through the Modding Suite, which has to be installed. Blender 4.2 or newer, tested with 5.3. Placed things (lights, places to sit, doors, characters) are still made in the Modding Suite. |
 | Changes while the game runs | 🟢 Supported | Pictures, .materials and .lights are taken again when saved ([Mods] HotReload). Everything else applies at start. |
 | Requires= (a mod that needs another one) | 🟡 Supported, with limits | Checked and warned about; the game does not act on it yet. |
 
@@ -98,7 +109,7 @@ What mods can change in Sudeki Remastered today, what is experimental and what i
 | New textures under new names | 🟢 Supported | For a mod's model that names them. |
 | Surface relief and parallax per texture (.materials) | 🟢 Supported |  |
 | Models exported to glTF | 🟢 Supported | All 2,432 models of the game. |
-| Models imported from glTF (props, effects, outfits) | 🟡 Supported, with limits | Characters keep their skeleton (same bones). Not yet: tangent frames, two-component UVs, cutscene morphs. Interface models are not planned (see Interfaces). |
+| Models imported from glTF (props, effects, outfits) | 🟡 Supported, with limits | In the Modding Suite or with the Blender add-on. Characters keep their skeleton (same bones). Not yet: tangent frames, two-component UVs, cutscene morphs (the high-detail outfits of Ailish and Buki, some weapons); the Modding Suite and the add-on say so. Interface models are not planned (see Interfaces). |
 | Showing the name of the texture under the cursor in the game | ⚪ Planned |  |
 
 ## Sound and video
@@ -128,9 +139,10 @@ What mods can change in Sudeki Remastered today, what is experimental and what i
 
 | Feature | Status | Notes |
 |---|---|---|
-| Poses and animations for photo mode (.anim) | 🟢 Supported | Made in the Modding Suite's animation tabs (the former Animation Editor), several animations open at once. |
-| Replacing the game's own animation clips (walks, idles, attacks) | 🟢 Supported | On any skeleton: party, NPCs, monsters. |
-| Clip events (footsteps, sounds, effects) | 🟢 Supported |  |
+| Poses and animations for photo mode (.anim) | 🟢 Supported | Made in the Modding Suite's animation tabs (the former Animation Editor), several animations open at once, or in Blender with the add-on, the face included. |
+| Replacing the game's own animation clips (walks, idles, attacks) | 🟢 Supported | On any skeleton: party, NPCs, monsters. In the Modding Suite or in Blender with the add-on; only the bones that were changed have to be in the mod, the others keep the game's movement. A clip cannot change the size of a bone. |
+| Movement from another rig (motion capture, Mixamo, Rigify) | 🟡 Supported, with limits | glTF, BVH or, in Blender, anything on an armature; the bones are paired by their names, and the pairs can be changed by hand. Tested with rigs made for the tests, not yet with downloaded ones. |
+| Clip events (footsteps, sounds, effects) | 🟢 Supported | In Blender they are markers on the timeline. |
 | New clips played by a character's states | 🟢 Supported | Through a .patch of the character's .ani file. |
 
 ## Light and look
@@ -146,7 +158,8 @@ What mods can change in Sudeki Remastered today, what is experimental and what i
 | Feature | Status | Notes |
 |---|---|---|
 | New doors, places to sit, doors that take over a locked door (.doors, .places) | 🟠 Experimental | A new door into a room of the game or of a mod, places to sit; a door can stand where the game has one that only says "Locked". A door in a mod's zone can lead into another of its rooms (the arena's temple); a door into an outdoor zone says where the party comes back out (Return). |
-| A zone of your own: a new place with its model, collision and navigation (.rooms) | 🟠 Experimental | Made from a glTF scene in the Modding Suite (or with the remaster's command-line tools); the game's other files of a zone are made at start. A room (an interior, like the game's houses) or an outdoor zone (Outdoor = yes: entered by a zone change, the whole party along, its own sky, sun, shadows and music). Several zones in one mod, several navigation sectors, a minimap drawn from the walkable area. The example mod Arena of Sol: an outdoor arena behind a door in New Brightwater and the Temple of Sol inside it. Limits: one visibility cell a zone, no water, no looping sounds or music of its own; a save made inside a mod's zone needs the mod to load. |
+| The game's own zones changed: model, collision, walkable area | 🟠 Experimental | Exported from the Modding Suite's map view as a glTF scene or opened with the Blender add-on, edited, and sent into the mod in place of the original; the change can be undone. The game's lights, water, entrances, exits, characters and enemies stay where they are, and a check names those that no longer stand on the walkable area. All 80 zones with a model of their own went out and back in a test; four were looked at in the game (New Brightwater, a house there, the Temple of Mo, the Outpost). Limits: exits and the minimap's size and place cannot change; 26 large zones lose their visibility cells, so everything in them is drawn at once. Walking from a changed zone into the next one is not tested yet. |
+| A zone of your own: a new place with its model, collision and navigation (.rooms) | 🟠 Experimental | Made from a glTF scene in the Modding Suite, or in Blender with the add-on (New Zone starts with a small closed room); the game's other files of a zone are made at start. A room (an interior, like the game's houses) or an outdoor zone (Outdoor = yes: entered by a zone change, the whole party along, its own sky, sun, shadows and music). Several zones in one mod, several navigation sectors, a minimap drawn from the walkable area. The example mod Arena of Sol: an outdoor arena behind a door in New Brightwater and the Temple of Sol inside it. Limits: one visibility cell a zone, no water in a new zone, no looping sounds or music of its own; a save made inside a mod's zone needs the mod to load. |
 | New enemies and battles ([Monster:], [Attack:], [Battle:]) | 🟠 Experimental | An enemy starts as a copy of one of the game's monsters and can have its own model, attacks (damage, timing, hit areas, effects, new slots, thrown attacks), behaviour numbers, animation states, sounds, a script for phases and an entry in the list of defeated enemies. A battle makes enemies appear in waves, with a boss bar and its picture, and runs an event when all are defeated. Still the game's: the skeleton and the AI's state machine. In a room the rest of the party stays outside; in an outdoor zone it comes along (not yet seen with a full party). |
 | Sequences: camera, controls, lines, effects on a script ([Sequence:]) | 🟠 Experimental | Steps in order: take and give back the controls (the game's interface hidden meanwhile), show or hide the black bars, cut, drive and turn the camera, wait (seconds, a line, a sound, the enemies), spoken lines as subtitles, start a battle, play a clip, change lights and fire effects, move a prop, fade; the confirm button skips. The same steps can be called from a mod's script functions. Made in the Modding Suite's Quests tab as a shot list, the camera taken from the zone view. Not yet: an effect on a character's bone, a camera that follows a moving enemy. |
 | Props with collision and clips in a room ([Prop:]) | 🟠 Experimental | A model placed in a mod's room that blocks the way and plays its clips from a sequence or script (the arena's gate closes when a round starts and opens when it is won). Placed, turned and raised in the Modding Suite's map view. |
@@ -165,6 +178,7 @@ What mods can change in Sudeki Remastered today, what is experimental and what i
 
 - **Configuration tool, Mods tab**: Install, order, switch and import mods, with each mod's preview picture; the modding guide in six languages.
 - **Sudeki Modding Suite**: Every asset of the game read from your own install: textures, models, characters, animations, zones, sounds, texts, data. Checks mods and makes them (materials, lights, balancing, new characters, quests and conversations on the Story graph, sequences as shot lists, places and doors, new sounds and cues, glTF import, a zone from a glTF scene, rooms and outdoor zones, props, enemies and battles, shops, script functions) into the target mod chosen in its toolbar; every file of a mod is linked from its report. Its animation tabs make poses and animations for Tal, Ailish, Buki and Elco and edit the game's own clips for any skeleton.
+- **Blender add-on Sudeki Bridge**: Zones with their collision and walkable area, models, the game's animations and photo-mode animations in Blender, with the Modding Suite behind it: open, check, send. Installed from the Modding Suite (Help > Install the Blender Add-on...).
 - **Extract Game Assets**: The game's models (glTF) and textures (PNG) from your own install, as a start for mods.
 
 Sudeki Remastered is a fan project; you need your own copy of Sudeki.
